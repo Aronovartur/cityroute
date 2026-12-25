@@ -20,7 +20,7 @@ import java.util.concurrent.Executors
 import kotlin.math.cos
 import kotlin.math.roundToInt
 
-enum class Screen { HOME, CROP, COLOR, ALIGN, REVIEW, START, DRIVE, FREE, RESULT }
+enum class Screen { HOME, CROP, COLOR, ALIGN, REVIEW, START, DRIVE, FREE, RESULT, HELP }
 
 /** How a finished (or abandoned) shift on a beat went. */
 data class Result(val progress: Double, val drivenMetres: Double, val plannedMetres: Double, val score: Int?)

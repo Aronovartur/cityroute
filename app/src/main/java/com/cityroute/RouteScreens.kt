@@ -80,6 +80,7 @@ fun ReviewScreen() {
             else "Roads: orange = 2 passes (one each way), teal = 1, gray = not yours. Tap to change.",
             Modifier.padding(12.dp),
         )
+        if (picked == null) Tip("review", "Check the edges of your beat. Tap a street to add it, remove it or change its passes.")
         MapPane(Modifier.weight(1f).fillMaxWidth(), layers, emptyList(), camera) {
             picked = graph.nearestSegment(it, 30.0)
         }
@@ -214,6 +215,7 @@ fun DriveScreen() {
                 )
             }
         }
+        Tip("drive", "Press Start driving before you move. Green needs another pass, purple is done. Do not touch the screen while moving.")
         MapPane(Modifier.weight(1f).fillMaxWidth(), layers, dots, camera, vehicle())
         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({
@@ -283,6 +285,7 @@ fun FreeDriveScreen() {
                 }
             }
         }
+        Tip("free", "Press Start tracking to draw a line where you drive. Pause stops it.")
         MapPane(Modifier.weight(1f).fillMaxWidth(), layers, emptyList(), camera, vehicle())
         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({

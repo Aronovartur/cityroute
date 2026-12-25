@@ -16,6 +16,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppModel.init(filesDir)
+        // Newcomers get the guide once.
+        if (savedInstanceState == null && AppModel.screen == Screen.HOME && !AppModel.tracking &&
+            !Notes.seen(this, Notes.GUIDE)
+        ) AppModel.screen = Screen.HELP
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
@@ -46,6 +50,7 @@ class MainActivity : ComponentActivity() {
                             Screen.DRIVE -> DriveScreen()
                             Screen.FREE -> FreeDriveScreen()
                             Screen.RESULT -> ResultScreen()
+                            Screen.HELP -> HelpScreen()
                         }
                         AppModel.busy?.let { label ->
                             AlertDialog(

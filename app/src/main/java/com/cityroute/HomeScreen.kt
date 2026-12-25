@@ -48,7 +48,10 @@ fun HomeScreen() {
         AppModel.refreshBeats()
     }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("CityRoute", style = MaterialTheme.typography.displaySmall)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("CityRoute", Modifier.weight(1f), style = MaterialTheme.typography.displaySmall)
+            TextButton({ AppModel.screen = Screen.HELP }) { Text("Help") }
+        }
         Text("Vehicle", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (type in VehicleType.entries) {
@@ -79,7 +82,7 @@ fun HomeScreen() {
             Modifier.fillMaxWidth(),
         ) { Text("New beat from a picture") }
         Text("Saved beats", style = MaterialTheme.typography.titleMedium)
-        if (AppModel.beats.isEmpty()) Text("Beats you create are saved here.")
+        if (AppModel.beats.isEmpty()) Text("No beats yet. Press New beat from a picture to make one, or Help to see how.")
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(AppModel.beats, key = { it.id }) { BeatCard(it) }
         }

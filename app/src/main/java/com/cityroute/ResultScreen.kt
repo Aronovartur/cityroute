@@ -109,6 +109,7 @@ fun ResultScreen() {
             Text(score, style = MaterialTheme.typography.headlineSmall)
             details.drop(1).forEach { Text(it) }
         }
+        Tip("result", "100 means you drove no more than planned for the streets you completed. Save picture keeps a copy of this map.")
         MapPane(Modifier.weight(1f).fillMaxWidth(), layers, emptyList(), camera, snapshotter = snapshotter)
         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val ready = snapshotter.take != null
