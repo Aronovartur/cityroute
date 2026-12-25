@@ -45,3 +45,6 @@ Open in Android Studio, or run `./gradlew assembleDebug`. Tests: `./gradlew test
 If Gradle reports that Google libraries are not found, disconnect Cloudflare WARP and sync again.
 
 Map data (c) OpenStreetMap contributors; tiles by OpenFreeMap.
+
+## License
+Apache License 2.0. See [LICENSE](LICENSE).
