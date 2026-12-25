@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+web/build/
+web/.gradle/
+web/.kotlin/
+web/kotlin-js-store/
+web/site/core/
+web/cityroute-web.zip
+
+# Not published
+.claude/
+web/
+*.jks
+*.keystore
